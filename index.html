@@ -6,98 +6,74 @@
   <title>Bilíngue Express — Inglês &amp; Espanhol (12 Meses)</title>
   <style>
     :root {
-      --bg: #f8fafc; --surface: #ffffff; --navy: #0f172a; --navy-soft: #1e293b;
-      --royal: #2563eb; --royal-hover: #1d4ed8; --emerald: #10b981; --emerald-hover: #059669;
-      --amber: #f59e0b; --text: #0f172a; --muted: #475569; --border: #e2e8f0;
-      --radius: 14px; --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --bg: #f8fafc; --surface: #ffffff; --navy: #0f172a;
+      --royal: #2563eb; --emerald: #10b981; --amber: #f59e0b;
+      --text: #0f172a; --muted: #475569; --border: #e2e8f0;
+      --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding-top: 72px; overflow-x: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+      padding-top: 72px; overflow-x: hidden;
+    }
     section[id] { scroll-margin-top: 84px; }
     .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); height: 68px; display: flex; align-items: center; }
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.98); border-bottom: 1px solid var(--border);
+      height: 68px; display: flex; align-items: center;
+    }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
-    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--navy); flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--navy); }
     .brand-badge { width: 34px; height: 34px; border-radius: 10px; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-    .brand-title { font-weight: 800; font-size: 14px; white-space: nowrap; }
-    .brand-sub { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
-    .header-nav { display: none; gap: 18px; }
-    .header-nav a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; }
-    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; text-decoration: none; font-family: inherit; }
+    .brand-title { font-weight: 800; font-size: 14px; display: block; line-height: 1.1; }
+    .brand-sub { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; text-decoration: none; font-family: inherit; }
     .btn-sm { font-size: 12px; padding: 8px 10px; }
     .btn-md { font-size: 14px; padding: 12px 18px; }
-    .btn-lg { font-size: 15px; padding: 14px 22px; width: 100%; }
+    .btn-lg { font-size: 15px; padding: 14px 20px; width: 100%; }
     .btn-primary { background: var(--emerald); color: #fff; }
     .btn-royal { background: var(--royal); color: #fff; }
     .btn-navy { background: var(--navy); color: #fff; }
     .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
-    @media (min-width: 768px) { .header-nav { display: flex; } .btn-sm { font-size: 13px; padding: 9px 14px; } }
-    .hero { padding: 40px 0 48px; background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px; }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
-    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.25fr 0.75fr; gap: 36px; } }
-    .eyebrow { display: inline-flex; background: #dbeafe; color: #1e40af; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; }
-    .hero h1 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.15; color: var(--navy); font-weight: 800; margin-bottom: 14px; }
+    .hero { padding: 36px 0 44px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.15; color: var(--navy); margin-bottom: 12px; }
     .hero h1 span { color: var(--royal); }
-    .hero p.lead { font-size: 16px; color: var(--muted); margin-bottom: 22px; max-width: 600px; }
-    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    .trust-badges { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); font-weight: 600; }
-    .hero-card { background: var(--navy); color: #fff; border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
-    .hero-card-badge { display: inline-block; background: rgba(245, 158, 11, 0.18); color: #fbbf24; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; margin-bottom: 12px; }
-    .hero-card ul { list-style: none; display: grid; gap: 10px; font-size: 14px; color: #e2e8f0; margin: 14px 0 18px; }
-    .hero-card-price { background: rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px; text-align: center; font-size: 13px; color: #cbd5e1; }
-    .hero-card-price strong { display: block; font-size: 24px; color: #34d399; margin: 2px 0; }
-    .section { padding: 52px 0; }
+    .hero p { color: var(--muted); margin-bottom: 18px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .section { padding: 44px 0; }
     .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-header { text-align: center; max-width: 680px; margin: 0 auto 32px; }
-    .section-header h2 { font-size: clamp(24px, 3.6vw, 34px); color: var(--navy); margin-bottom: 8px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
-    .accordion-list { max-width: 780px; margin: 0 auto; display: grid; gap: 10px; }
-    .accordion-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-    .accordion-trigger { width: 100%; background: transparent; border: none; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer; color: var(--navy); font-family: inherit; font-weight: 700; }
-    .accordion-content { display: none; padding: 0 18px 16px; color: var(--muted); font-size: 14px; border-top: 1px solid #f1f5f9; }
-    .accordion-content.is-open { display: block; padding-top: 12px; }
-    .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 840px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 24px; }
+    .section-header h2 { font-size: clamp(22px, 4vw, 32px); color: var(--navy); }
+    .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 18px; max-width: 820px; margin: 0 auto; }
     @media (min-width: 768px) { .pricing-grid { grid-template-columns: 1fr 1fr; } }
-    .plan-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; position: relative; }
+    .plan-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
     .plan-card.featured { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .plan-pill { position: absolute; top: -12px; right: 20px; background: var(--amber); color: var(--navy); font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
-    .plan-price { font-size: 40px; font-weight: 800; color: var(--navy); margin-top: 12px; }
+    .plan-price { font-size: 36px; font-weight: 800; color: var(--royal); }
     .plan-card.featured .plan-price { color: #34d399; }
-    .plan-installments { font-size: 14px; color: var(--muted); margin: 6px 0 20px; }
-    .plan-card.featured .plan-installments { color: #cbd5e1; }
-    .plan-features { list-style: none; display: grid; gap: 10px; font-size: 14px; margin-bottom: 24px; flex: 1; }
-    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(15, 23, 42, 0.72); padding: 16px; overflow-y: auto; align-items: center; justify-content: center; }
+    .accordion-list { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+    .accordion-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .accordion-trigger { width: 100%; background: transparent; border: none; padding: 15px 16px; display: flex; justify-content: space-between; font-weight: 700; color: var(--navy); cursor: pointer; text-align: left; }
+    .accordion-content { display: none; padding: 0 16px 15px; color: var(--muted); font-size: 14px; }
+    .accordion-content.is-open { display: block; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(15,23,42,0.75); padding: 16px; align-items: center; justify-content: center; }
     .modal-backdrop.is-open { display: flex; }
-    .modal-box { background: #fff; color: var(--text); width: 100%; max-width: 520px; border-radius: 20px; padding: 24px; max-height: 92vh; overflow-y: auto; }
-    .modal-box.wide { max-width: 900px; padding: 0; overflow: hidden; }
-    .modal-header-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .modal-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #f8fafc; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .modal-box { background: #fff; color: var(--text); width: 100%; max-width: 520px; border-radius: 18px; padding: 22px; max-height: 90vh; overflow-y: auto; }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #f8fafc; font-size: 20px; cursor: pointer; }
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
     .field input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
-    .notice { padding: 12px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 12px; }
+    .notice { padding: 12px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; }
     .notice-warn { background: #fef3c7; color: #92400e; }
     .notice-ok { background: #d1fae5; color: #065f46; }
     .notice-err { background: #fee2e2; color: #991b1b; }
-    .player-top { background: var(--navy); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .player-body { display: grid; grid-template-columns: 1fr; max-height: 76vh; overflow-y: auto; }
-    @media (min-width: 768px) { .player-body { grid-template-columns: 220px 1fr; } }
-    .month-list { background: #f1f5f9; padding: 12px; display: flex; overflow-x: auto; gap: 6px; }
-    @media (min-width: 768px) { .month-list { flex-direction: column; overflow-y: auto; max-height: 72vh; } }
-    .month-btn { border: none; background: transparent; text-align: left; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; }
-    .month-btn.active { background: var(--royal); color: #fff; }
-    .player-main { padding: 18px; }
-    .mode-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .mode-tab { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .mode-tab.active { background: var(--navy); color: #fff; }
-    .lesson-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .flashcard { background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 14px; padding: 20px; text-align: center; cursor: pointer; margin-top: 10px; }
-    .site-footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 28px 16px; font-size: 13px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .tab.active { background: var(--navy); color: #fff; }
   </style>
 </head>
 <body>
@@ -105,113 +81,45 @@
     <div class="container header-inner">
       <a href="#topo" class="brand">
         <div class="brand-badge">BE</div>
-        <div class="brand-text">
+        <div>
           <span class="brand-title">Bilíngue Express</span>
           <span class="brand-sub">Inglês &amp; Espanhol</span>
         </div>
       </a>
-      <nav class="header-nav">
-        <a href="#beneficios">Benefícios</a>
-        <a href="#grade">Grade</a>
-        <a href="#planos">Planos</a>
-        <a href="#faq">FAQ</a>
-      </nav>
       <div class="header-actions">
-        <button type="button" class="btn btn-outline btn-sm" onclick="openPlayer()">Área do Aluno</button>
-        <button type="button" class="btn btn-navy btn-sm" onclick="openProducerModal()">Produtor</button>
-        <a href="#planos" class="btn btn-primary btn-sm">Garantir Vaga</a>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-aluno">Área do Aluno</button>
+        <button type="button" class="btn btn-navy btn-sm" id="btn-produtor">Produtor</button>
+        <a href="#planos" class="btn btn-primary btn-sm">Planos</a>
       </div>
     </div>
   </header>
 
   <section id="topo" class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Combo 2 em 1 • Jornada de 12 Meses</span>
-        <h1>Destrave <span>Inglês e Espanhol</span> para a vida real em 12 meses.</h1>
-        <p class="lead">Slides com explicação escrita, leitura guiada, flashcards SRS, quiz, laboratório de pronúncia e narração por voz IA masculina.</p>
-        <div class="hero-cta-row">
-          <a href="#planos" class="btn btn-primary btn-md">Ver Planos e Preços</a>
-          <button type="button" class="btn btn-outline btn-md" onclick="openPlayer()">Abrir Área do Aluno</button>
-        </div>
-        <div class="trust-badges">
-          <span>✓ Acesso por 12 meses</span>
-          <span>✓ Certificado de conclusão</span>
-          <span>✓ Garantia de 7 dias</span>
-        </div>
-      </div>
-      <div class="hero-card">
-        <span class="hero-card-badge">Mais Vendido</span>
-        <h3>Tudo em uma única plataforma</h3>
-        <ul>
-          <li>✓ <strong>12 meses</strong> de trilha progressiva (Inglês + Espanhol)</li>
-          <li>✓ <strong>5 modelos</strong> de aprendizagem online em cada módulo</li>
-          <li>✓ <strong>Narração IA masculina</strong> com controle de velocidade</li>
-        </ul>
-        <div class="hero-card-price">
-          A partir de <strong>R$ 69,90</strong> ou em até 13x com juros
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="beneficios" class="section section-alt">
     <div class="container">
-      <div class="section-header"><h2>Focado no que gera resultado rápido</h2></div>
-      <div class="grid-3">
-        <div class="card"><h3>Primeiro Emprego &amp; Trainee</h3><p>Vocabulário para currículo, LinkedIn e entrevistas.</p></div>
-        <div class="card"><h3>Atendimento &amp; Comércio</h3><p>Scripts prontos para clientes, preços e suporte.</p></div>
-        <div class="card"><h3>Viagens &amp; Intercâmbio</h3><p>Aeroporto, hotel, restaurante e imprevistos.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="grade" class="section">
-    <div class="container">
-      <div class="section-header"><h2>8 Módulos Práticos + 12 Meses</h2></div>
-      <div class="accordion-list">
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">01 — Mapa do Idioma <span>▾</span></button>
-          <div class="accordion-content is-open">Pronúncia, falsos cognatos e frases essenciais.</div>
-        </div>
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">02 — Rotina e Identidade <span>▾</span></button>
-          <div class="accordion-content">Trabalho, estudos, horários e apresentação pessoal.</div>
-        </div>
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">03 — Atendimento e Negócios <span>▾</span></button>
-          <div class="accordion-content">E-mails curtos, reuniões, negociação e prazos.</div>
-        </div>
+      <h1>Destrave <span>Inglês e Espanhol</span> em 12 meses.</h1>
+      <p>Slides, flashcards, quiz e área do aluno pronta para publicar.</p>
+      <div class="hero-cta">
+        <a href="#planos" class="btn btn-primary btn-md">Ver Planos</a>
+        <button type="button" class="btn btn-outline btn-md" id="btn-aluno-hero">Abrir Área do Aluno</button>
       </div>
     </div>
   </section>
 
   <section id="planos" class="section section-alt">
     <div class="container">
-      <div class="section-header"><h2>Escolha o seu plano de 12 meses</h2></div>
+      <div class="section-header"><h2>Escolha seu plano</h2></div>
       <div class="pricing-grid">
         <div class="plan-card">
           <h3>Plano Essencial (12 Meses)</h3>
           <div class="plan-price">R$ 69,90</div>
-          <div class="plan-installments">ou em até 13x com juros</div>
-          <ul class="plan-features">
-            <li>✓ Acesso aos 8 Módulos Completos</li>
-            <li>✓ Trilha de 12 Meses na Área do Aluno</li>
-            <li>✓ Certificado de conclusão</li>
-          </ul>
-          <button type="button" class="btn btn-royal btn-lg" onclick="openCheckoutModal('essential')">Quero o Plano Essencial</button>
+          <p>ou em até 13x com juros</p>
+          <button type="button" class="btn btn-royal btn-lg" data-plan="essential">Quero o Plano Essencial</button>
         </div>
         <div class="plan-card featured">
-          <span class="plan-pill">Mais Escolhido</span>
           <h3>Plano Completo (12 Meses)</h3>
           <div class="plan-price">R$ 99,90</div>
-          <div class="plan-installments">ou em até 18x com juros</div>
-          <ul class="plan-features">
-            <li>✓ Tudo do Plano Essencial</li>
-            <li>✓ Banco de Flashcards SRS</li>
-            <li>✓ Mini-guia Currículo e LinkedIn bilíngue</li>
-          </ul>
-          <button type="button" class="btn btn-primary btn-lg" onclick="openCheckoutModal('complete')">Quero o Plano Completo</button>
+          <p>ou em até 18x com juros</p>
+          <button type="button" class="btn btn-primary btn-lg" data-plan="complete">Quero o Plano Completo</button>
         </div>
       </div>
     </div>
@@ -222,90 +130,191 @@
       <div class="section-header"><h2>Perguntas Frequentes</h2></div>
       <div class="accordion-list">
         <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">Como funciona o acesso após a compra? <span>▾</span></button>
-          <div class="accordion-content">Após confirmação no gateway, você acessa a plataforma por 12 meses.</div>
+          <button type="button" class="accordion-trigger" aria-expanded="false">Como funciona o acesso? <span>▾</span></button>
+          <div class="accordion-content">Após confirmar o pagamento no link configurado pelo produtor, o acesso fica disponível na Área do Aluno.</div>
         </div>
         <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">Como funciona a garantia? <span>▾</span></button>
-          <div class="accordion-content">Garantia legal de 7 dias após a compra.</div>
+          <button type="button" class="accordion-trigger" aria-expanded="false">Como cadastrar o link de pagamento? <span>▾</span></button>
+          <div class="accordion-content">Clique em Produtor no topo, digite a senha Droped19 e salve os links do Mercado Pago ou outro checkout.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="site-footer">
-    <div class="container"><strong>Bilíngue Express — Inglês &amp; Espanhol (12 Meses)</strong></div>
-  </footer>
-
-  <div id="checkout-modal" class="modal-backdrop" onclick="backdropClose(event, 'checkout-modal')">
+  <div id="modal-checkout" class="modal-backdrop">
     <div class="modal-box">
-      <div class="modal-header-row">
-        <div><h3 id="checkout-plan-name">Plano Essencial</h3><p id="checkout-plan-price">R$ 69,90</p></div>
-        <button type="button" class="modal-close" onclick="closeModal('checkout-modal')">&times;</button>
+      <div class="modal-top">
+        <h3 id="checkout-title">Checkout</h3>
+        <button type="button" class="modal-close" data-close="modal-checkout">&times;</button>
       </div>
-      <div id="checkout-gateways"></div>
-      <div id="checkout-fallback"></div>
+      <p id="checkout-price" style="margin-bottom:12px;font-weight:700;"></p>
+      <div id="checkout-body"></div>
     </div>
   </div>
 
-  <div id="producer-auth-modal" class="modal-backdrop" onclick="backdropClose(event, 'producer-auth-modal')">
+  <div id="modal-auth" class="modal-backdrop">
     <div class="modal-box">
-      <div class="modal-header-row">
+      <div class="modal-top">
         <h3>Acesso do Produtor</h3>
-        <button type="button" class="modal-close" onclick="closeModal('producer-auth-modal')">&times;</button>
+        <button type="button" class="modal-close" data-close="modal-auth">&times;</button>
       </div>
-      <div id="producer-auth-error"></div>
+      <div id="auth-msg"></div>
       <div class="field">
-        <label for="producer-password-input">Senha (padrão: Droped19)</label>
-        <input type="password" id="producer-password-input" />
+        <label for="auth-pass">Senha (Droped19)</label>
+        <input type="password" id="auth-pass" autocomplete="current-password" />
       </div>
-      <button type="button" class="btn btn-navy btn-lg" onclick="verifyProducerPassword()">Entrar</button>
+      <button type="button" class="btn btn-navy btn-lg" id="btn-auth-submit">Entrar</button>
     </div>
   </div>
 
-  <div id="producer-modal" class="modal-backdrop" onclick="backdropClose(event, 'producer-modal')">
+  <div id="modal-producer" class="modal-backdrop">
     <div class="modal-box">
-      <div class="modal-header-row">
-        <h3>Links de Checkout</h3>
-        <button type="button" class="modal-close" onclick="closeModal('producer-modal')">&times;</button>
+      <div class="modal-top">
+        <h3>Links de Pagamento</h3>
+        <button type="button" class="modal-close" data-close="modal-producer">&times;</button>
       </div>
-      <div id="producer-save-msg"></div>
-      <div class="field"><label>Mercado Pago (Essencial)</label><input id="gw-mp-essential" type="url" placeholder="https://mpago.la/..." /></div>
-      <div class="field"><label>Mercado Pago (Completo)</label><input id="gw-mp-complete" type="url" placeholder="https://mpago.la/..." /></div>
-      <button type="button" class="btn btn-primary btn-lg" onclick="saveProducerConfig()">Salvar</button>
+      <div id="producer-msg"></div>
+      <div class="field">
+        <label for="link-essential">Link Plano Essencial (R$ 69,90)</label>
+        <input type="url" id="link-essential" placeholder="https://mpago.la/..." />
+      </div>
+      <div class="field">
+        <label for="link-complete">Link Plano Completo (R$ 99,90)</label>
+        <input type="url" id="link-complete" placeholder="https://mpago.la/..." />
+      </div>
+      <button type="button" class="btn btn-primary btn-lg" id="btn-save-links">Salvar Links</button>
     </div>
   </div>
 
-  <div id="player-modal" class="modal-backdrop" onclick="backdropClose(event, 'player-modal')">
-    <div class="modal-box wide">
-      <div class="player-top">
-        <div><strong>Área do Aluno</strong> <span id="player-progress-label">0/12</span></div>
-        <button type="button" class="modal-close" onclick="closeModal('player-modal')">&times;</button>
+  <div id="modal-aluno" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>Área do Aluno (12 Meses)</h3>
+        <button type="button" class="modal-close" data-close="modal-aluno">&times;</button>
       </div>
-      <div class="player-body">
-        <div id="month-sidebar" class="month-list"></div>
-        <div class="player-main">
-          <div class="mode-tabs">
-            <button type="button" class="mode-tab active" onclick="setMode('slides', this)">Slides</button>
-            <button type="button" class="mode-tab" onclick="setMode('flashcards', this)">Flashcards</button>
-            <button type="button" class="mode-tab" onclick="setMode('quiz', this)">Quiz</button>
-          </div>
-          <div id="lesson-stage" class="lesson-box"></div>
-          <div style="margin-top:14px;"><button type="button" class="btn btn-primary btn-sm" onclick="toggleMonthComplete()">Marcar mês concluído</button></div>
-        </div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-mode="slides">Slides</button>
+        <button type="button" class="tab" data-mode="flash">Flashcards</button>
+        <button type="button" class="tab" data-mode="quiz">Quiz</button>
       </div>
+      <div id="aluno-stage" style="padding:12px;border:1px solid var(--border);border-radius:12px;"></div>
     </div>
   </div>
 
   <script>
-    const KEY_CFG = 'be_cfg_v4', KEY_PASS = 'be_pass_v4', KEY_PROG = 'be_prog_v4', DEF_PASS = 'Droped19';
-    const PLANS = {
-      essential: { name: 'Plano Essencial (12 Meses)', price: 'R$ 69,90 (até 13x com juros)', key: 'mp-essential' },
-      complete: { name: 'Plano Completo (12 Meses)', price: 'R$ 99,90 (até 18x com juros)', key: 'mp-complete' }
-    };
-    const MONTHS = Array.from({ length: 12 }, (_, i) => ({
-      id: i + 1,
-      title: 'Mês ' + (i + 1) + ' — Prática Bilíngue',
-      slide: 'Frases de trabalho, atendimento e viagem em inglês e espanhol.',
-      front: 'Actually / Embarazada',
-  
+    (function () {
+      const CFG_KEY = 'be_links_v5';
+      const PASS_DEF = 'Droped19';
+      const PLANS = {
+        essential: { title: 'Plano Essencial (12 Meses)', price: 'R$ 69,90 (até 13x com juros)', field: 'essential' },
+        complete: { title: 'Plano Completo (12 Meses)', price: 'R$ 99,90 (até 18x com juros)', field: 'complete' }
+      };
+
+      function getLinks() {
+        try { return JSON.parse(localStorage.getItem(CFG_KEY) || '{}'); } catch (e) { return {}; }
+      }
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('is-open');
+      }
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('is-open');
+      }
+      function isSafeUrl(url) {
+        return /^https?:\/\/.+/i.test(String(url || '').trim());
+      }
+
+      document.querySelectorAll('.accordion-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!open));
+          btn.nextElementSibling.classList.toggle('is-open', !open);
+        });
+      });
+
+      document.querySelectorAll('[data-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () { closeModal(btn.getAttribute('data-close')); });
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) backdrop.classList.remove('is-open');
+        });
+      });
+
+      document.querySelectorAll('[data-plan]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-plan');
+          const plan = PLANS[key] || PLANS.essential;
+          const links = getLinks();
+          const url = links[plan.field];
+          document.getElementById('checkout-title').textContent = plan.title;
+          document.getElementById('checkout-price').textContent = plan.price;
+          const body = document.getElementById('checkout-body');
+          if (isSafeUrl(url)) {
+            body.innerHTML = '<a class="btn btn-primary btn-lg" href="' + url.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">Ir para o Pagamento</a>';
+          } else {
+            body.innerHTML = '<div class="notice notice-warn">Link de pagamento ainda não cadastrado. Clique em <strong>Produtor</strong> (senha: Droped19) e salve o link do checkout.</div>';
+          }
+          openModal('modal-checkout');
+        });
+      });
+
+      function openAuth() {
+        document.getElementById('auth-msg').innerHTML = '';
+        document.getElementById('auth-pass').value = '';
+        openModal('modal-auth');
+      }
+      document.getElementById('btn-produtor').addEventListener('click', openAuth);
+
+      document.getElementById('btn-auth-submit').addEventListener('click', function () {
+        const val = document.getElementById('auth-pass').value;
+        if (val === PASS_DEF) {
+          closeModal('modal-auth');
+          const links = getLinks();
+          document.getElementById('link-essential').value = links.essential || '';
+          document.getElementById('link-complete').value = links.complete || '';
+          document.getElementById('producer-msg').innerHTML = '';
+          openModal('modal-producer');
+        } else {
+          document.getElementById('auth-msg').innerHTML = '<div class="notice notice-err">Senha incorreta. Use Droped19.</div>';
+        }
+      });
+
+      document.getElementById('btn-save-links').addEventListener('click', function () {
+        const essential = document.getElementById('link-essential').value.trim();
+        const complete = document.getElementById('link-complete').value.trim();
+        if ((essential && !isSafeUrl(essential)) || (complete && !isSafeUrl(complete))) {
+          document.getElementById('producer-msg').innerHTML = '<div class="notice notice-err">Cole links completos começando com https://</div>';
+          return;
+        }
+        localStorage.setItem(CFG_KEY, JSON.stringify({ essential: essential, complete: complete }));
+        document.getElementById('producer-msg').innerHTML = '<div class="notice notice-ok">Salvo! Os botões de pagamento já usam esses links.</div>';
+      });
+
+      function renderAluno(mode) {
+        const stage = document.getElementById('aluno-stage');
+        if (mode === 'flash') {
+          stage.innerHTML = '<strong>Flashcard:</strong> Embarazada = grávida (falso cognato).';
+        } else if (mode === 'quiz') {
+          stage.innerHTML = '<strong>Quiz:</strong> "Actually" em inglês significa <em>na verdade</em>.';
+        } else {
+          stage.innerHTML = '<strong>Mês 1:</strong> Cumprimentos, apresentação e atendimento bilíngue.';
+        }
+      }
+      function openAluno() { renderAluno('slides'); openModal('modal-aluno'); }
+      document.getElementById('btn-aluno').addEventListener('click', openAluno);
+      document.getElementById('btn-aluno-hero').addEventListener('click', openAluno);
+
+      document.querySelectorAll('#modal-aluno .tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('#modal-aluno .tab').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          renderAluno(tab.getAttribute('data-mode'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
